@@ -1,0 +1,30 @@
+    61	window.handleLogin = function(event) {
+    62	    event.preventDefault();
+    63	    const name = document.getElementById('loginName').value;
+    64	    const email = document.getElementById('loginEmail').value;
+    65	    
+    66	    if (name && email) {
+    67	        localStorage.setItem('isLoggedIn', 'true');
+    68	        localStorage.setItem('userName', name);
+    69	        checkLoginState();
+    70	    }
+    71	}
+    72	
+    73	window.handleGoogleLogin = function() {
+    74	    localStorage.setItem('isLoggedIn', 'true');
+    75	    localStorage.setItem('userName', 'Google User');
+    76	    checkLoginState();
+    77	}
+    78	
+    79	window.handleLogout = function() {
+    80	    localStorage.removeItem('isLoggedIn');
+    81	    localStorage.removeItem('userName');
+    82	    checkLoginState();
+    83	}
+    84	
+    85	function applyFilter(type) {
+    86	    if (type === 'all') {
+    87	        renderAssets(currentLoadedAssets);
+    88	    } else if (type === 'other') {
+    89	        const filtered = currentLoadedAssets.filter(asset => 
+    90	            !asset.file_type || (
